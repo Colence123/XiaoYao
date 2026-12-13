@@ -1,0 +1,154 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Style TargetType="Button">
+<Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+<Setter Property="Background" Value="Transparent"/>
+<Setter Property="Foreground" Value="#374765"/>
+<Setter Property="BorderThickness" Value="0"/>
+<Setter Property="BorderBrush" Value="#DCE2EF"/>
+<Setter Property="Padding" Value="12,8"/>
+<Setter Property="Cursor" Value="Hand"/>
+<Setter Property="HorizontalContentAlignment" Value="Center"/>
+<Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+<Grid>
+<Border x:Name="base" Background="{TemplateBinding Background}" BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}" CornerRadius="8"/>
+<Border x:Name="hover" CornerRadius="8" Background="Transparent"/>
+<ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center" RecognizesAccessKey="False"/>
+</Grid>
+<ControlTemplate.Triggers>
+<Trigger Property="IsMouseOver" Value="True"><Setter TargetName="hover" Property="Background" Value="#1C8097EF"/></Trigger>
+<Trigger Property="IsPressed" Value="True"><Setter TargetName="hover" Property="Background" Value="#30606AD8"/></Trigger>
+<Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="hover" Property="BorderBrush" Value="#8DA2FF"/><Setter TargetName="hover" Property="BorderThickness" Value="2"/></Trigger>
+<Trigger Property="IsEnabled" Value="False"><Setter TargetName="base" Property="Opacity" Value=".45"/></Trigger>
+</ControlTemplate.Triggers>
+</ControlTemplate></Setter.Value></Setter>
+</Style>
+<Style TargetType="TextBox">
+<Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/><Setter Property="Padding" Value="0"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+<Setter Property="Foreground" Value="#172843"/>
+<Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TextBox"><ScrollViewer x:Name="PART_ContentHost"/></ControlTemplate></Setter.Value></Setter>
+</Style>
+<Style TargetType="PasswordBox">
+<Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/><Setter Property="Padding" Value="0"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+<Setter Property="Foreground" Value="#172843"/>
+<Setter Property="Template"><Setter.Value><ControlTemplate TargetType="PasswordBox"><ScrollViewer x:Name="PART_ContentHost"/></ControlTemplate></Setter.Value></Setter>
+</Style>
+<Style TargetType="ListBoxItem">
+<Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+<Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem">
+<Border x:Name="row" Background="Transparent" Padding="12,12" CornerRadius="10" Margin="0,2" Cursor="Hand">
+<ContentPresenter/>
+</Border>
+<ControlTemplate.Triggers>
+<Trigger Property="IsMouseOver" Value="True"><Setter TargetName="row" Property="Background" Value="#F4F6FB"/></Trigger>
+<Trigger Property="IsSelected" Value="True"><Setter TargetName="row" Property="Background" Value="#E8EDFF"/></Trigger>
+</ControlTemplate.Triggers>
+</ControlTemplate></Setter.Value></Setter>
+</Style>
+<DataTemplate x:Key="entry">
+<DockPanel>
+<Border DockPanel.Dock="Left" Width="40" Height="40" CornerRadius="11" Background="{Binding Tint}" Margin="0,0,12,0">
+<Grid>
+<TextBlock FontFamily="Segoe MDL2 Assets" Text="{Binding Glyph}" FontSize="18" Foreground="{Binding Hue}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+<Image Source="{Binding Picture}" Stretch="Uniform" Margin="4" RenderOptions.BitmapScalingMode="HighQuality"/>
+</Grid>
+</Border>
+<TextBlock DockPanel.Dock="Right" FontFamily="Segoe MDL2 Assets" FontSize="14" Text="{Binding Star}" Foreground="#DC951F" VerticalAlignment="Center"/>
+<StackPanel VerticalAlignment="Center">
+<TextBlock Text="{Binding Title}" FontSize="14" FontWeight="SemiBold" Foreground="#172640" TextTrimming="CharacterEllipsis" Margin="0,0,0,3"/>
+<TextBlock Text="{Binding Info}" Foreground="#64738B" FontSize="12" TextTrimming="CharacterEllipsis"/>
+</StackPanel>
+</DockPanel>
+</DataTemplate>
+<Style TargetType="ScrollBar">
+<Setter Property="Width" Value="9"/><Setter Property="MinWidth" Value="0"/>
+<Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ScrollBar">
+<Grid Background="Transparent">
+<Track x:Name="PART_Track" IsDirectionReversed="True" Orientation="Vertical">
+<Track.DecreaseRepeatButton><RepeatButton Command="ScrollBar.PageUpCommand" Opacity="0"/></Track.DecreaseRepeatButton>
+<Track.Thumb><Thumb MinHeight="20">
+<Thumb.Template><ControlTemplate TargetType="Thumb"><Border Margin="2,0" Background="#70909AB2" CornerRadius="3"/></ControlTemplate></Thumb.Template>
+</Thumb></Track.Thumb>
+<Track.IncreaseRepeatButton><RepeatButton Command="ScrollBar.PageDownCommand" Opacity="0"/></Track.IncreaseRepeatButton>
+</Track>
+</Grid>
+</ControlTemplate></Setter.Value></Setter>
+</Style>
+<Style TargetType="ComboBox">
+<Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBox">
+<Grid>
+<ToggleButton x:Name="Toggle" Focusable="False" ClickMode="Press" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+<ToggleButton.Template><ControlTemplate TargetType="ToggleButton">
+<Border Background="White" BorderThickness="1" BorderBrush="#D5DDED" CornerRadius="7"><TextBlock FontFamily="Segoe MDL2 Assets" FontSize="10" Foreground="#64738B" HorizontalAlignment="Right" Margin="0,0,8,0" VerticalAlignment="Center" Text="&#xE70D;"/></Border>
+</ControlTemplate></ToggleButton.Template>
+</ToggleButton>
+<ContentPresenter VerticalAlignment="Center" Margin="9,0,23,0" Content="{TemplateBinding SelectionBoxItem}" IsHitTestVisible="False"/>
+<Popup Name="PART_Popup" Placement="Bottom" IsOpen="{TemplateBinding IsDropDownOpen}" AllowsTransparency="True" Focusable="False">
+<Border MinWidth="{Binding ActualWidth, ElementName=Toggle}" Margin="0,3,0,3" Background="White" CornerRadius="7" Padding="4" BorderThickness="1" BorderBrush="#D5DDED">
+<ScrollViewer MaxHeight="240"><ItemsPresenter/></ScrollViewer>
+</Border>
+</Popup>
+<Border x:Name="focus" IsHitTestVisible="False" CornerRadius="7" BorderThickness="1"/>
+</Grid>
+<ControlTemplate.Triggers><Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter TargetName="focus" Property="BorderBrush" Value="#4659DA"/></Trigger></ControlTemplate.Triggers>
+</ControlTemplate></Setter.Value></Setter>
+</Style>
+<Style TargetType="ComboBoxItem">
+<Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+<Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBoxItem">
+<Border x:Name="item" Padding="9,7" Background="Transparent" CornerRadius="6" Margin="0,1" Cursor="Hand">
+<ContentPresenter VerticalAlignment="Center"/></Border>
+<ControlTemplate.Triggers>
+<Trigger Property="IsHighlighted" Value="True"><Setter TargetName="item" Property="Background" Value="#F0F3FB"/></Trigger>
+<Trigger Property="IsSelected" Value="True"><Setter TargetName="item" Property="Background" Value="#E4EAFF"/><Setter Property="Foreground" Value="#3749BA"/></Trigger>
+</ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+</Style>
+<Style TargetType="CheckBox">
+<Setter Property="Cursor" Value="Hand"/>
+<Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+<Setter Property="Template"><Setter.Value><ControlTemplate TargetType="CheckBox">
+<DockPanel Background="Transparent">
+<Border x:Name="check" Width="17" Height="17" Background="White" BorderBrush="#A8B6D0" BorderThickness="1" CornerRadius="5" Margin="0,0,7,0">
+<Path x:Name="mark" Data="M 2,7 L 5,10 12,3" Stroke="White" StrokeThickness="1.8" StrokeLineJoin="Round" Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+</Border>
+<ContentPresenter VerticalAlignment="Center"/></DockPanel>
+<ControlTemplate.Triggers>
+<Trigger Property="IsMouseOver" Value="True"><Setter TargetName="check" Property="BorderBrush" Value="#4659DA"/></Trigger>
+<Trigger Property="IsChecked" Value="True"><Setter TargetName="check" Property="Background" Value="#4659DA"/><Setter TargetName="check" Property="BorderBrush" Value="#4659DA"/><Setter TargetName="mark" Property="Visibility" Value="Visible"/></Trigger>
+<Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="check" Property="BorderBrush" Value="#162443"/><Setter TargetName="check" Property="BorderThickness" Value="2"/></Trigger>
+</ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+</Style>
+<Style TargetType="ToolTip">
+<Setter Property="HasDropShadow" Value="False"/>
+<Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ToolTip">
+<Border Background="#203253" CornerRadius="7" BorderThickness="1" BorderBrush="#435676" Padding="11,7">
+<TextBlock Text="{TemplateBinding Content}" Foreground="White" FontFamily="Microsoft YaHei UI" FontSize="12" MaxWidth="420" TextWrapping="Wrap"/>
+</Border></ControlTemplate></Setter.Value></Setter>
+</Style>
+<Style TargetType="ContextMenu">
+<Setter Property="HasDropShadow" Value="False"/>
+<Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ContextMenu">
+<Border Background="White" MinWidth="130" Padding="5" BorderBrush="#CFD9EE" BorderThickness="1" CornerRadius="10">
+<StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Cycle"/></Border>
+</ControlTemplate></Setter.Value></Setter>
+</Style>
+<Style TargetType="MenuItem">
+<Setter Property="Template"><Setter.Value><ControlTemplate TargetType="MenuItem">
+<Border x:Name="item" Background="Transparent" CornerRadius="6" Padding="14,7" Cursor="Hand">
+<TextBlock Text="{TemplateBinding Header}" Foreground="#172640" FontSize="13" FontFamily="Microsoft YaHei UI"/></Border>
+<ControlTemplate.Triggers>
+<Trigger Property="IsHighlighted" Value="True"><Setter TargetName="item" Property="Background" Value="#E9EDFF"/></Trigger>
+<Trigger Property="IsEnabled" Value="False"><Setter TargetName="item" Property="Opacity" Value="0.4"/></Trigger>
+</ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+</Style>
+<Style TargetType="ListBox">
+<Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBox">
+<Border Background="{TemplateBinding Background}"><ScrollViewer Focusable="False" CanContentScroll="True" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto"><ItemsPresenter/></ScrollViewer></Border>
+</ControlTemplate></Setter.Value></Setter>
+</Style>
+<DataTemplate x:Key="location">
+<DockPanel>
+<TextBlock FontFamily="Segoe MDL2 Assets" Text="{Binding Symbol}" FontSize="16" Foreground="#4659DA" Margin="0,0,10,0" VerticalAlignment="Center"/>
+<TextBlock Text="{Binding Name}" Foreground="#172640" FontSize="13" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+</DockPanel>
+</DataTemplate>
+</ResourceDictionary>

@@ -1,0 +1,33 @@
+# Local vaults, backups, access files and user settings
+*.gpg
+*.gpg.*
+*.asc
+*.key
+*.pem
+*.pfx
+*.p12
+*.env
+.env*
+keys*.yaml
+keys*.yml
+*.bin
+*.bak
+*.bak-*
+*.log
+*.user
+*.tmp
+
+# Build, test, packaging and IDE output
+src/.build/
+src/lib/
+*.exe
+*.dll
+*.pdb
+*.nupkg
+*.nuspec
+*.zip
+dist/
+.vs/
+.vscode/
+Thumbs.db
+Desktop.ini

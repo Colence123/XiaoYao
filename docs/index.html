@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="小钥 XiaoYao 是一款开源的 Windows 本地密码库。用一个 GPG 加密文件管理密码、API Key 和令牌，按需为 Codex 等 MCP 客户端授权。">
+  <meta name="theme-color" content="#162542">
+  <meta name="referrer" content="no-referrer">
+  <title>小钥 XiaoYao · Windows 本地密码库</title>
+  <link rel="icon" type="image/png" href="mark.png">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="./"><img src="mark.png" width="36" height="36" alt="">小钥 <span>XiaoYao</span></a>
+    <nav aria-label="网站导航">
+      <a href="#start">快速开始</a>
+      <a href="https://github.com/Colence123/XiaoYao/blob/main/src/使用说明.md">使用说明</a>
+      <a class="source" href="https://github.com/Colence123/XiaoYao">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="wrap split">
+        <section class="intro" aria-labelledby="title">
+          <a class="version" href="https://github.com/Colence123/XiaoYao/releases/tag/v3.3.0"><i></i> v3.3.0 <span>新增自定义图标</span> →</a>
+          <h1 id="title">小钥<span aria-hidden="true">。</span><small>Windows 本地密码库</small></h1>
+          <p>把密码和 API Key 存进一个加密文件。按需授权 Codex 代办认证和配置。</p>
+          <div class="actions">
+            <a class="primary" href="https://github.com/Colence123/XiaoYao/releases/download/v3.3.0/XiaoYao-3.3.0-windows.zip"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>下载便携包 <span>ZIP</span></a>
+            <a class="single" href="https://github.com/Colence123/XiaoYao/releases/download/v3.3.0/XiaoYao-3.3.0.exe">单文件 EXE ↓</a>
+          </div>
+          <p class="spec">Windows 10 / 11　·　需安装 GnuPG　·　<a href="https://github.com/Colence123/XiaoYao/releases/download/v3.3.0/SHA256SUMS.txt">SHA-256</a></p>
+        </section>
+        <fieldset class="preview">
+          <legend>切换小钥界面预览</legend>
+          <input type="radio" checked id="home" name="preview"><label for="home">凭据列表</label>
+          <input type="radio" id="icons" name="preview"><label for="icons">自定义图标</label>
+          <input type="radio" id="agent" name="preview"><label for="agent">Agent 授权</label>
+          <div class="stage">
+            <div class="dial" aria-hidden="true"></div>
+            <div class="window">
+              <a class="home" href="home.png" aria-label="查看凭据列表大图"><img src="home.png" width="1060" height="680" alt="凭据列表与详情，使用虚构的账户和标签"></a>
+              <a class="icons" href="custom.png" aria-label="查看自定义图标大图"><img src="custom.png" width="900" height="610" alt="从本地图片或网址获取图标的界面"></a>
+              <a class="agent" href="agent.png" aria-label="查看 Agent 授权大图"><img src="agent.png" width="1060" height="680" alt="默认关闭的 Agent 代理和接入配置入口"></a>
+            </div>
+          </div>
+        </fieldset>
+      </div>
+    </div>
+    <section class="shortcuts" aria-label="常用快捷键">
+      <div class="wrap">
+        <div><kbd>Ctrl</kbd><kbd>F</kbd>搜索凭据</div>
+        <div><kbd>Ctrl</kbd><kbd>D</kbd>复制密码或密钥</div>
+        <div><kbd>Ctrl</kbd><kbd>S</kbd>保存更改</div>
+        <div><kbd>Ctrl</kbd><kbd>L</kbd>立即锁定</div>
+      </div>
+    </section>
+    <section class="wrap guide" id="start">
+      <div><p class="label">QUICK START</p><h2>第一次使用小钥</h2><p>日常管理密码库可以离线完成。<br>无需注册小钥账户。</p></div>
+      <ol>
+        <li><h3>准备运行环境</h3><p>需要 .NET Framework 4.8 和 GnuPG 2.x。可安装 <a href="https://www.gpg4win.org/">Gpg4win</a> 或带 GPG 的 <a href="https://gitforwindows.org/">Git for Windows</a>。便携包不含 GPG。</p></li>
+        <li><h3>解压并打开程序</h3><p>核对下载文件的 <a href="https://github.com/Colence123/XiaoYao/releases/download/v3.3.0/SHA256SUMS.txt">SHA-256</a>，解压到自己可写的私有目录，运行「小钥.exe」。当前版本未做代码签名。</p></li>
+        <li><h3>建库并备份</h3><p>首次使用时设置至少 12 位的主密码。在「密码库设置」里另存加密备份。已有密码库可选「打开其他库」。请保管好主密码，遗失后无法在线找回。</p></li>
+      </ol>
+    </section>
+    <section class="wrap guide" id="faq">
+      <div><p class="label">FAQ</p><h2>使用前须知</h2><a href="https://github.com/Colence123/XiaoYao/blob/main/SECURITY.md">阅读安全说明 ↗</a></div>
+      <div class="faq">
+        <details open><summary>密码库保存在什么地方？</summary><p>默认保存在程序同目录的 <code>keys.gpg</code> 文件中。保存时校验加密结果，并保留上一版密文。请单独备份，避免丢失设备时同时丢失原件和备份。</p></details>
+        <details><summary>自定义图标会自动联网吗？</summary><p>不会。点击凭据图标，选「自定义」，可以直接导入 PNG、JPEG、ICO、GIF 或 BMP。只有点「获取网站图标」才会访问对应网站。小钥只从原网址提取域名，网站可能获知本次访问。</p></details>
+        <details><summary>怎样让 Codex 检查认证？</summary><p>打开「Agent 授权 → 接入配置」，按<a href="https://github.com/Colence123/XiaoYao/blob/main/src/使用说明.md">使用说明</a>接入 MCP。核对配对码，指定一项凭据和操作，小钥代办认证并返回结果。使用后可立即撤销。</p></details>
+        <details><summary>同一 Windows 账户下有什么限制？</summary><p>能控制桌面、进程或文件的程序仍可能获取明文。安全代理会生成临时访问码，持码的本地程序可以使用授权额度。兼容代写会把真实密钥落盘。只给可信客户端授权。</p></details>
+        <details><summary>如何升级和获取源码？</summary><p>先备份库并退出旧版。仅替换程序文件，保留加密库和备份。可在 GitHub <a href="https://github.com/Colence123/XiaoYao/archive/refs/tags/v3.3.0.zip">下载此版本源码</a>并按 README 构建。</p></details>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><span>© 2026 Colence123</span><a href="https://github.com/Colence123/XiaoYao/blob/main/LICENSE">MIT 许可</a><a href="https://github.com/Colence123/XiaoYao/issues">反馈问题 ↗</a></div></footer>
+</body>
+</html>
